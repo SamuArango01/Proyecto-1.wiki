@@ -3,9 +3,7 @@
 ## 🎯 Vision Board
 
 ### **Visión del Producto**
-> "Es un servicio para ciudadanos y tramitadores que tienen que realizar procesos administrativos relacionados con vehículos de forma eficiente. Se llama Car2data y es una aplicación web que automatiza la extracción de datos de los PDF de titularidad de vehículos, rellena formularios digitales y reduce los errores, los tiempos de espera y la carga de trabajo manual. A diferencia de los procesos manuales tradicionales, nuestro servicio utiliza la IA para modernizar y agilizar el proceso, mejorando la precisión y la experiencia del usuario.
-
-Traducción realizada con la versión gratuita del traductor DeepL.com"
+> "Es un servicio para ciudadanos y tramitadores que tienen que realizar procesos administrativos relacionados con vehículos de forma eficiente. Se llama Car2data y es una aplicación web que automatiza la extracción de datos de los PDF de titularidad de vehículos, rellena formularios digitales y reduce los errores, los tiempos de espera y la carga de trabajo manual. A diferencia de los procesos manuales tradicionales, nuestro servicio utiliza la IA para modernizar y agilizar el proceso, mejorando la precisión y la experiencia del usuario."
 
 ### **Misión**
 Democratizar el acceso a trámites vehiculares eficientes a través de tecnología de inteligencia artificial, beneficiando tanto a ciudadanos como a profesionales del sector.
