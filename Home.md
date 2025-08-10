@@ -250,204 +250,260 @@ The source code will be delivered in a private repository (e.g., GitLab/GitHub) 
 
 🛠️ 3. Specific Requirements
 
-## 3.1. Functional Requirements
+🛠️ 3.1. Functional Requirements
+FR01 - 📤 PDF File Upload
+Requirement: The system MUST allow authenticated users to upload vehicle ownership PDF documents from their local device, with a maximum size of 10 MB for citizens and 50 MB for processors.
 
-### FR01 - PDF File Upload
-**Requirement:** The system MUST allow authenticated users to upload vehicle ownership PDF documents from their local device, with a maximum size of 10MB for citizens and 50MB for processors.
+Acceptance Criteria:
 
-**Acceptance Criteria:**
-- System accepts files with .pdf extension
-- Validates file size according to user type
-- Shows upload progress
-- Confirms successful file reception
+✅ System accepts files with .pdf extension
 
-**Priority:** High  
-**Verifiable:** Verified by uploading valid and invalid PDF files and checking system response.
+✅ Validates file size according to user type
 
-### FR02 - Automatic Data Extraction with AI
-**Requirement:** The system MUST automatically process uploaded PDF files using artificial intelligence services to extract relevant vehicle data including: license plate number, VIN, owner information, model, year, and vehicle technical data.
+✅ Shows upload progress
 
-**Acceptance Criteria:**
-- Extracts at least 95% of mandatory fields correctly
-- Completes processing in less than 30 seconds
-- Identifies and marks low-confidence fields for manual review
+✅ Confirms successful file reception
 
-**Priority:** High  
-**Verifiable:** Verified by comparing extracted data with expected values from standardized test PDF files.
+Priority: High
+Verifiable: Verified by uploading valid and invalid PDF files and checking system response.
 
-### FR03 - Preview and Editing of Extracted Data
-**Requirement:** The system MUST display a preview interface where users can review, edit, and validate extracted data before proceeding with document generation.
+FR02 - 🤖 Automatic Data Extraction with AI
+Requirement: The system MUST automatically process uploaded PDF files using AI services to extract relevant vehicle data including: license plate number, VIN, owner information, model, year, and vehicle technical data.
 
-**Acceptance Criteria:**
-- Shows all extracted data in editable fields
-- Allows modification of any field
-- Validates data format in real-time
-- Requires explicit user confirmation to proceed
+Acceptance Criteria:
 
-**Priority:** High  
-**Verifiable:** Verified by editing extracted data and confirming that changes are reflected in the final form.
+✅ Extracts at least 95% of mandatory fields correctly
 
-### FR04 - Auto-completion of Administrative Documents
-**Requirement:** The system MUST use extracted and validated data to automatically complete official documents corresponding to the type of procedure selected by the user.
+✅ Completes processing in < 30 s
 
-**Acceptance Criteria:**
-- Correctly maps extracted data to document fields
-- Automatically completes at least 90% of required fields
-- Identifies missing fields and marks them for manual completion
+✅ Identifies and marks low-confidence fields for manual review
 
-**Priority:** High  
-**Verifiable:** Verified by uploading a PDF, selecting a procedure type, and confirming that the document is automatically completed.
+Priority: High
+Verifiable: Compare extracted data with expected values from standardized test PDF files.
 
-### FR05 - Downloadable Document Generation
-**Requirement:** The system MUST generate completed documents in downloadable and printable format, complying with official standards of government entities.
+FR03 - 📝 Preview and Editing of Extracted Data
+Requirement: The system MUST display a preview interface where users can review, edit, and validate extracted data before proceeding with document generation.
 
-**Acceptance Criteria:**
-- Generates documents in standard official format
-- Maintains original form format and structure
-- Allows immediate download after generation
+Acceptance Criteria:
 
-**Priority:** High  
-**Verifiable:** Verified by downloading generated documents and validating their format.
+✅ Shows all extracted data in editable fields
 
-### FR06 - Automatic Error Detection and Correction
-**Requirement:** The system MUST implement validation algorithms that detect common errors in PDF data, including: incorrect license plate formats, invalid VINs, inconsistent dates, and empty mandatory fields, suggesting automatic corrections when possible.
+✅ Allows modification of any field
 
-**Acceptance Criteria:**
-- Detects at least 10 predefined common error types using AI
+✅ Validates data format in real-time
 
-**Priority:** Medium  
-**Verifiable:** Verified by introducing data with known errors and confirming that the system detects them and suggests corrections.
+✅ Requires explicit user confirmation to proceed
 
-### FR07 - Registered User Management
-**Requirement:** The system MUST provide complete user management functionalities including: secure login, password recovery via email, and profile updates.
+Priority: High
+Verifiable: Edit extracted data and confirm changes in the final form.
 
-**Acceptance Criteria:**
-- Registration requires valid email and secure password (min. 8 characters)
-- Implements secure password recovery with temporary tokens
-- Allows profile data updates
+FR04 - 🖋️ Auto-completion of Administrative Documents
+Requirement: The system MUST use extracted and validated data to automatically complete official documents corresponding to the procedure selected by the user.
 
-**Priority:** High  
-**Verifiable:** Verified by completing registration, login, password recovery, and profile update flows.
+Acceptance Criteria:
 
-### FR08 - User Type Classification
-**Requirement:** The system MUST allow users to select their type during registration (citizen or administrator) and MUST customize the interface and available functionalities according to this classification.
+✅ Correctly maps extracted data to document fields
 
-**Acceptance Criteria:**
-- Presents clear user type options during registration
-- Citizens access basic upload and tracking functionalities
-- Administrators access advanced functionalities and bulk processing
-- Interface automatically adapts according to user type
+✅ Automatically completes ≥90% of required fields
 
-**Priority:** High  
-**Verifiable:** Verified by registering users of both types and confirming differences in interface and functionalities.
+✅ Identifies missing fields and marks for manual completion
 
-### FR09 - Processed Document History
-**Requirement:** The system MUST maintain a complete and accessible history of all uploaded PDF documents and generated documents for each user, with search and filtering capabilities.
+Priority: High
+Verifiable: Upload PDF → select procedure → confirm form completion.
 
-**Acceptance Criteria:**
-- Shows chronological list of processed documents
-- Allows re-download of previously generated forms
-- Maintains history for at least 2 years
+FR05 - 📄 Downloadable Document Generation
+Requirement: The system MUST generate completed documents in downloadable and printable format, complying with official government standards.
 
-**Priority:** Medium  
-**Verifiable:** Verified by processing several documents and confirming they appear correctly in history with search capabilities.
+Acceptance Criteria:
 
-### FR10 - Internal Notification System
-**Requirement:** The system MUST display non-intrusive notifications within the web application to inform about: processing completion, detected errors, documents ready for download, and procedure status updates.
+✅ Generates documents in official standard format
 
-**Acceptance Criteria:**
-- Shows real-time notifications without page reload
-- Notifications remain visible until marked as read
-- Different notification types have distinctive colors and icons
-- Notification history accessible in user profile
+✅ Maintains original form structure
 
-**Priority:** Medium  
-**Verifiable:** Verified by completing processes and confirming that notifications appear correctly in the interface.
+✅ Allows immediate download after generation
 
-### FR11 - Administrative Panel
-**Requirement:** The system MUST provide an administrative panel that allows users with administrator role to: manage user accounts, consult system logs, monitor usage statistics, and configure system parameters.
+Priority: High
+Verifiable: Download generated documents and validate format.
 
-**Acceptance Criteria:**
-- Access restricted only to administrator users
-- Dashboard with key system usage metrics
-- CRUD functionalities for user management
-- Export logs and reports in CSV/PDF format
+FR06 - 🛠️ Automatic Error Detection and Correction
+Requirement: The system MUST detect common errors in PDF data (invalid license plate formats, VIN errors, inconsistent dates, empty mandatory fields) and suggest automatic corrections where possible.
 
-**Priority:** Medium  
-**Verifiable:** Verified by accessing with administrator account and using all management functionalities.
+Acceptance Criteria:
 
-### FR12 - PDF Authenticity Validation
-**Requirement:** The system MUST implement validation algorithms that verify the authenticity and structure of uploaded PDF documents, including: official format verification, alteration detection, and document metadata validation.
+✅ Detects at least 10 predefined error types using AI
 
-**Acceptance Criteria:**
-- Rejects PDF files that don't meet expected structure
-- Detects potentially altered or corrupted documents
-- Validates that PDF contains minimum required fields
-- Provides specific message about detected problems
+Priority: Medium
+Verifiable: Input known errors and confirm detection and suggested fixes.
 
-**Priority:** High  
-**Verifiable:** Verified by uploading valid, invalid, and altered PDFs, confirming system validation responses.
+FR07 - 👤 Registered User Management
+Requirement: The system MUST allow secure login, password recovery via email, and profile updates.
 
-### FR13 - Support for Multiple Document Types
-**Requirement:** The system MUST support the generation of different types of administrative documents according to the procedure selected by the user, including: Mandate contract, form, and purchase-sale contract.
+Acceptance Criteria:
 
-**Acceptance Criteria:**
-- Catalog of 3 different form types
-- Procedure type selection determines form template to use
-- Specific validations according to form type
-- Possibility to add new form types via configuration
+✅ Registration requires valid email + secure password (≥8 characters)
 
-**Priority:** High  
-**Verifiable:** Verified by selecting different procedure types and confirming that specific forms are generated for each one.
+✅ Secure password recovery with temporary tokens
 
-### FR14 - Role-based Permission System
-**Requirement:** The system MUST implement a role-based access control system that restricts functionalities according to user type: Citizens access certain functionalities, and Administrators access complete system management.
+✅ Allows profile data updates
 
-**Acceptance Criteria:**
-- Clearly defined roles with specific permissions
-- Interface adapts showing only options allowed by role
-- Permission validation in both frontend and backend
-- Access denial with explanatory message for non-permitted actions
+Priority: High
+Verifiable: Test registration, login, password recovery, and profile update flows.
 
-**Priority:** High  
-**Verifiable:** Verified by attempting to access restricted functionalities with different user types.
+FR08 - 🎭 User Type Classification
+Requirement: The system MUST allow users to choose their type during registration (citizen or administrator) and adapt the interface accordingly.
 
-### FR15 - Multi-format Download
-**Requirement:** The system MUST allow download of generated forms in different formats and OPTIONALLY in editable DOCX format, maintaining official structure and format in both cases.
+Acceptance Criteria:
 
-**Acceptance Criteria:**
-- PDF download always available with official format
-- DOCX download option when technically viable
-- Both formats maintain data integrity and format
-- File names include date and procedure type
+✅ User type options shown during registration
 
-**Priority:** Medium  
-**Verifiable:** Verified by downloading forms in both available formats and validating their content.
+✅ Citizens get basic features; administrators get advanced tools
 
-### FR16 - Data Security and Privacy
-**Requirement:** The system MUST implement security measures that guarantee protection of personal data and documents, including: encryption in transit and at rest, access control, access auditing, and compliance with applicable data protection regulations.
+✅ Interface adapts automatically to role
 
-**Acceptance Criteria:**
-- Sensitive data encrypted with AES-256 in database
-- Audit log records all data access
-- Configurable data retention policies
-- Complies with GDPR, CCPA, and Colombia's Law 1581
+Priority: High
+Verifiable: Register both types and confirm interface differences.
 
-**Priority:** Critical  
-**Verifiable:** Verified through security audit and compliance review by security expert.
+FR09 - 📜 Processed Document History
+Requirement: The system MUST keep a searchable history of all uploaded and generated documents per user for at least 2 years.
 
-### FR17 - Document Version Control
-**Requirement:** The system MUST maintain a version history of all generated documents, allowing access to previous versions for corrections, audits, or historical reference.
+Acceptance Criteria:
 
-**Acceptance Criteria:**
-- Each generated document saved with unique timestamp
-- Version history accessible from user panel
-- Ability to download any previous version
-- Visual comparison between different versions
-- Minimum retention of versions for 7 years
+✅ Chronological list of processed documents
 
-**Priority:** Medium  
-**Verifiable:** Verified by generating multiple versions of a document and confirming access to complete version history.
+✅ Re-download previous forms
+
+✅ Search and filtering available
+
+Priority: Medium
+Verifiable: Process several documents and confirm history accuracy.
+
+FR10 - 🔔 Internal Notification System
+Requirement: The system MUST show non-intrusive notifications for: process completion, detected errors, documents ready for download, and procedure status updates.
+
+Acceptance Criteria:
+
+✅ Real-time notifications without page reload
+
+✅ Persistent until marked as read
+
+✅ Different colors/icons per type
+
+✅ Notification history available
+
+Priority: Medium
+Verifiable: Trigger events and confirm notifications appear correctly.
+
+FR11 - 🛠️ Administrative Panel
+Requirement: Administrators MUST be able to manage users, view logs, monitor usage statistics, and configure system parameters.
+
+Acceptance Criteria:
+
+✅ Admin-only access
+
+✅ Dashboard with key metrics
+
+✅ CRUD for users
+
+✅ Export logs/reports in CSV/PDF
+
+Priority: Medium
+Verifiable: Access admin panel and use all management tools.
+
+FR12 - 🕵️ PDF Authenticity Validation
+Requirement: The system MUST validate PDF authenticity and structure, including official format verification, alteration detection, and metadata validation.
+
+Acceptance Criteria:
+
+✅ Rejects non-compliant PDFs
+
+✅ Detects altered/corrupted files
+
+✅ Validates minimum required fields
+
+✅ Displays specific error messages
+
+Priority: High
+Verifiable: Upload valid, invalid, and altered PDFs and check responses.
+
+FR13 - 📑 Support for Multiple Document Types
+Requirement: The system MUST generate different types of administrative documents (mandate contract, form, purchase-sale contract) based on procedure type.
+
+Acceptance Criteria:
+
+✅ At least 3 form types available
+
+✅ Template selection based on procedure
+
+✅ Specific validations per form type
+
+✅ Ability to add new types via configuration
+
+Priority: High
+Verifiable: Select different procedures and confirm proper form generation.
+
+FR14 - 🔐 Role-based Permission System
+Requirement: The system MUST restrict features according to role (citizen vs. administrator).
+
+Acceptance Criteria:
+
+✅ Clear roles with defined permissions
+
+✅ Interface shows only allowed options
+
+✅ Permission validation in frontend and backend
+
+✅ Access denial with explanatory message
+
+Priority: High
+Verifiable: Attempt restricted actions with different roles.
+
+FR15 - 📥 Multi-format Download
+Requirement: The system MUST allow downloading generated forms in PDF and optionally DOCX, keeping official structure in both.
+
+Acceptance Criteria:
+
+✅ PDF always available
+
+✅ DOCX optional
+
+✅ Data integrity maintained
+
+✅ File names include date and procedure type
+
+Priority: Medium
+Verifiable: Download in both formats and validate.
+
+FR16 - 🛡️ Data Security and Privacy
+Requirement: The system MUST protect personal data and documents with encryption, access control, auditing, and compliance with applicable regulations.
+
+Acceptance Criteria:
+
+✅ AES-256 encryption for sensitive data
+
+✅ Audit logs of all access
+
+✅ Configurable retention policies
+
+✅ GDPR, CCPA, Law 1581 compliance
+
+Priority: Critical
+Verifiable: Security audit and compliance review.
+
+FR17 - 🗂️ Document Version Control
+Requirement: The system MUST keep version history of generated documents for at least 7 years.
+
+Acceptance Criteria:
+
+✅ Unique timestamp for each version
+
+✅ Version history accessible to users
+
+✅ Download any previous version
+
+✅ Visual comparison between versions
+
+Priority: Medium
+Verifiable: Generate multiple versions and confirm complete history access.
 
 ## 3.2. Usability Requirements
 
