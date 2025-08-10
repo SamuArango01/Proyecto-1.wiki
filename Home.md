@@ -1,572 +1,481 @@
-🚗 Deliverable 1: Project Definition and Software Requirements Specification
-👥 Team Members:
+# 🚗 Car2Data - Software Requirements Specification
 
-Emmanuel Cortés
+## 👥 Team Members
+- Emmanuel Cortés
+- Samuel Samper Cardona
+- Samuel Arango
+- Juan Pablo Duque
 
-Samuel Samper Cardona
+---
 
-Samuel Arango
+## 📖 Introduction
 
-Juan Pablo Duque
-
-📖 Introduction
 Car2Data is a service for citizens who need to complete vehicle-related administrative processes efficiently. It is a web application that automates data extraction from vehicle ownership PDFs, populates digital forms, and reduces errors, waiting times, and manual workload. Unlike traditional manual processes, our service uses AI to modernize and streamline the process, improving accuracy and user experience.
 
-🖥️ 1.1. Product Perspective
+---
+
+## 1. Product Overview
+
+### 🖥️ 1.1. Product Perspective
+
 Car2Data is a web application designed to provide intelligent automation of vehicle administrative processes through data extraction from PDF documents and automatic filling of digital forms. As an independent product, it relies on modern web browsers to accurately render its interface. Prioritizing efficiency and precision, the design ensures ease of use for both citizens and administrative agents.
 
 Developed as a responsive web application, Car2Data leverages modern artificial intelligence technologies for PDF document processing, automatic data extraction, content validation, and generation of official forms. With advanced pattern recognition and error correction capabilities, the application minimizes manual intervention and significantly improves the accuracy of processed data.
 
 The core functionality of Car2Data involves interaction with external document processing APIs and AI services such as Gemini or ChatGPT, specialized in optical character recognition (OCR) and natural language processing (NLP) to identify key fields such as license plates, VIN numbers, owner information, and vehicle technical data. This interaction forms a critical aspect of the product perspective.
 
-⚙️ 1.2. Product Functions
+### ⚙️ 1.2. Product Functions
+
 Car2Data is a web application that automates vehicle paperwork processes using uploaded PDF documents. It leverages artificial intelligence to interpret scanned data and minimize manual input.
 
-Main system functions include:
+**Main system functions include:**
 
-📤 Uploading PDF files of vehicle ownership documents
+- 📤 Uploading PDF files of vehicle ownership documents
+- 🧠 Intelligent scanning and automatic data extraction using AI, identifying key fields such as license plate, VIN, and owner information
+- 📝 Preview and editing of extracted data before generating official forms
+- 🖋️ Auto-filling of official forms with the scanned data, based on the selected procedure
+- 🔍 Detection and correction of common data errors before submission
+- 👤 User account management, including registration, login, and password recovery
+- 📜 Access to document history, including uploaded PDFs and generated forms
+- ✅ Validation of the PDF structure and content before processing
+- 📑 Support for different types of forms, based on the type of procedure and vehicle
+- 🗄️ Access to processed records stored in a structured database
 
-🧠 Intelligent scanning and automatic data extraction using AI, identifying key fields such as license plate, VIN, and owner information
+### 👤 1.3. User Characteristics
 
-📝 Preview and editing of extracted data before generating official forms
-
-🖋️ Auto-filling of official forms with the scanned data, based on the selected procedure
-
-🔍 Detection and correction of common data errors before submission
-
-👤 User account management, including registration, login, and password recovery
-
-📜 Access to document history, including uploaded PDFs and generated forms
-
-✅ Validation of the PDF structure and content before processing
-
-📑 Support for different types of forms, based on the type of procedure and vehicle
-
-🗄️ Access to processed records stored in a structured database
-
-👤 1.3. User Characteristics
 The main users of Car2Data are citizens and administrative agents involved in vehicle-related procedures. Users are expected to have varying levels of technical knowledge, ranging from basic computer skills to advanced experience with digital administrative platforms.
 
-Educational level: Users may range from individuals with basic education to those with higher education, but the interface is designed to be intuitive and accessible for all levels.
+- **Educational level:** Users may range from individuals with basic education to those with higher education, but the interface is designed to be intuitive and accessible for all levels.
+- **Experience:** Some users may be familiar with online administrative systems, while others may have no prior experience. The system minimizes the need for specialized knowledge by guiding the user through each step.
+- **Technical knowledge:** No advanced technical skills are required. Basic abilities such as browsing the internet, uploading files, and completing forms are sufficient.
+- **Disabilities:** The application will be adapted for use by individuals with visual impairments or those who require simplified navigation.
+- **Usage context:** Users can access the platform from their homes, offices, or public internet access points, using desktop or mobile devices. The system is adaptable to different screen sizes and connection speeds.
 
-Experience: Some users may be familiar with online administrative systems, while others may have no prior experience. The system minimizes the need for specialized knowledge by guiding the user through each step.
+### ⚠️ 1.4. Limitations
 
-Technical knowledge: No advanced technical skills are required. Basic abilities such as browsing the internet, uploading files, and completing forms are sufficient.
-
-Disabilities: The application will be adapted for use by individuals with visual impairments or those who require simplified navigation.
-
-Usage context: Users can access the platform from their homes, offices, or public internet access points, using desktop or mobile devices. The system is adaptable to different screen sizes and connection speeds.
-
-⚠️ 1.4. Limitations
-a) 📜 Regulatory Policies
+#### a) 📜 Regulatory Policies
 The system must fully comply with Colombia's Law 1581 of 2012, as well as GDPR and CCPA regulations regarding personal data handling. This limits the storage, processing, and transfer of information to jurisdictions with an equal or higher level of data protection. Additionally, all generated documents must meet the official formats required by the Colombian Ministry of Transportation.
 
-b) 💻 Hardware Limitations
+#### b) 💻 Hardware Limitations
 No specialized devices are required; however, performance may be affected on systems with very low hardware resources (limited CPU and RAM) when processing large PDF files. The application is optimized for modern browsers and does not guarantee compatibility with outdated devices.
 
-c) 🔗 Interfaces to Other Applications
+#### c) 🔗 Interfaces to Other Applications
 The system depends on external APIs for document processing and AI services (e.g., OCR and NLP). Its availability and functionality are therefore subject to the usage policies, stability, and potential changes of these third-party services.
 
-d) 👥 Parallel Operation
+#### d) 👥 Parallel Operation
 The architecture supports controlled concurrency, but there is a limit of 50 simultaneous users without significant performance degradation. Large-scale operations require planning and the use of the "processor" role with extended permissions.
 
-e) 📊 Audit Functions
+#### e) 📊 Audit Functions
 Audit capabilities are limited to structured logs of critical events, accessible only to authorized administrators, with a minimum data retention period of 5 years to meet legal requirements.
 
-f) 🔐 Control Functions
+#### f) 🔐 Control Functions
 Access control is based on predefined roles and permissions, without the possibility for end users to customize permissions at a granular level.
 
-g) 📡 Signal Handshake Protocols
+#### g) 📡 Signal Handshake Protocols
 Not applicable, as communication is performed over HTTP/HTTPS and does not involve low-level signaling protocols such as XON-XOFF or ACK-NACK.
 
-h) 📏 Quality Requirements
+#### h) 📏 Quality Requirements
 The system must ensure a minimum correct extraction rate of 95% for mandatory fields and meet the performance requirements defined in PR01 and PR02.
 
-i) 🚨 Criticality of the Application
+#### i) 🚨 Criticality of the Application
 The application is critical for ensuring efficiency and accuracy in vehicle-related administrative processes. While it does not involve direct life-threatening risks, errors could result in administrative delays or rejection of official procedures.
 
-j) 🛡️ Safety and Security Considerations
+#### j) 🛡️ Safety and Security Considerations
 The system implements robust security measures to ensure the confidentiality, integrity, and availability of data. All data transmitted between clients and servers is encrypted using TLS 1.2 or higher, and sensitive data at rest is encrypted with AES-256. The platform includes protections against common web vulnerabilities such as SQL injection, cross-site scripting (XSS), and cross-site request forgery (CSRF). User authentication enforces strong password policies, secure session management, and role-based access control to restrict unauthorized actions. Regular security audits and monitoring are planned to maintain compliance with applicable security standards and regulations.
 
-k) 🧠 Physical/Mental Considerations
+#### k) 🧠 Physical/Mental Considerations
 The interface is designed to minimize user cognitive load, with clear navigation and accessibility features for users with partial visual impairments.
 
-📚 2. References
-a) 📂 Sample Input/Output Formats
-Input: Official vehicle ownership PDF documents
+---
 
-Output: Administrative forms in PDF or DOCX format, preserving official structure
+## 📚 2. References
 
-Sample extracted fields: license plate, VIN, owner information, model, year, technical specifications
+### a) 📂 Sample Input/Output Formats
+- **Input:** Official vehicle ownership PDF documents
+- **Output:** Administrative forms in PDF or DOCX format, preserving official structure
+- **Sample extracted fields:** license plate, VIN, owner information, model, year, technical specifications
 
-b) 📜 Supporting or Background Information
-Documentation for Colombia's Law 1581 of 2012 on personal data protection
+### b) 📜 Supporting or Background Information
+- Documentation for Colombia's Law 1581 of 2012 on personal data protection
+- Colombian Ministry of Transportation guidelines on official contract and mandate formats
+- Technical specifications for the OCR and NLP APIs used
 
-Colombian Ministry of Transportation guidelines on official contract and mandate formats
-
-Technical specifications for the OCR and NLP APIs used
-
-c) 🛠️ Description of Problems to be Solved by the Software
+### c) 🛠️ Description of Problems to be Solved by the Software
 The system aims to eliminate manual, repetitive processing of vehicle-related documents, reducing human error, wait times, and reliance on in-person agents, through automation and artificial intelligence.
 
-d) 📦 Special Packaging Instructions
+### d) 📦 Special Packaging Instructions
 The source code will be delivered in a private repository (e.g., GitLab/GitHub) with version control, along with an empty initial database and installation scripts. Distribution of compiled builds or binaries must follow internal security protocols and encryption standards, without including plaintext credentials or API keys.
 
-🛠️ 3. Specific Requirements
+---
 
-🛠️ 3.1. Functional Requirements
-FR01 - 📤 PDF File Upload
-Requirement: The system MUST allow authenticated users to upload vehicle ownership PDF documents from their local device, with a maximum size of 10 MB for citizens and 50 MB for processors.
+## 🛠️ 3. Specific Requirements
 
-Acceptance Criteria:
+### 📋 3.1. Functional Requirements
 
-✅ System accepts files with .pdf extension
+#### FR01 - 📤 PDF File Upload
+**Requirement:** The system MUST allow authenticated users to upload vehicle ownership PDF documents from their local device, with a maximum size of 10 MB for citizens and 50 MB for processors.
 
-✅ Validates file size according to user type
+**Acceptance Criteria:**
+- ✅ System accepts files with .pdf extension
+- ✅ Validates file size according to user type
+- ✅ Shows upload progress
+- ✅ Confirms successful file reception
 
-✅ Shows upload progress
+**Priority:** High  
+**Verifiable:** Verified by uploading valid and invalid PDF files and checking system response.
 
-✅ Confirms successful file reception
+#### FR02 - 🤖 Automatic Data Extraction with AI
+**Requirement:** The system MUST automatically process uploaded PDF files using AI services to extract relevant vehicle data including: license plate number, VIN, owner information, model, year, and vehicle technical data.
 
-Priority: High
-Verifiable: Verified by uploading valid and invalid PDF files and checking system response.
+**Acceptance Criteria:**
+- ✅ Extracts at least 95% of mandatory fields correctly
+- ✅ Completes processing in < 30 s
+- ✅ Identifies and marks low-confidence fields for manual review
 
-FR02 - 🤖 Automatic Data Extraction with AI
-Requirement: The system MUST automatically process uploaded PDF files using AI services to extract relevant vehicle data including: license plate number, VIN, owner information, model, year, and vehicle technical data.
+**Priority:** High  
+**Verifiable:** Compare extracted data with expected values from standardized test PDF files.
 
-Acceptance Criteria:
+#### FR03 - 📝 Preview and Editing of Extracted Data
+**Requirement:** The system MUST display a preview interface where users can review, edit, and validate extracted data before proceeding with document generation.
 
-✅ Extracts at least 95% of mandatory fields correctly
+**Acceptance Criteria:**
+- ✅ Shows all extracted data in editable fields
+- ✅ Allows modification of any field
+- ✅ Validates data format in real-time
+- ✅ Requires explicit user confirmation to proceed
 
-✅ Completes processing in < 30 s
+**Priority:** High  
+**Verifiable:** Edit extracted data and confirm changes in the final form.
 
-✅ Identifies and marks low-confidence fields for manual review
+#### FR04 - 🖋️ Auto-completion of Administrative Documents
+**Requirement:** The system MUST use extracted and validated data to automatically complete official documents corresponding to the procedure selected by the user.
 
-Priority: High
-Verifiable: Compare extracted data with expected values from standardized test PDF files.
+**Acceptance Criteria:**
+- ✅ Correctly maps extracted data to document fields
+- ✅ Automatically completes ≥90% of required fields
+- ✅ Identifies missing fields and marks for manual completion
 
-FR03 - 📝 Preview and Editing of Extracted Data
-Requirement: The system MUST display a preview interface where users can review, edit, and validate extracted data before proceeding with document generation.
+**Priority:** High  
+**Verifiable:** Upload PDF → select procedure → confirm form completion.
 
-Acceptance Criteria:
+#### FR05 - 📄 Downloadable Document Generation
+**Requirement:** The system MUST generate completed documents in downloadable and printable format, complying with official government standards.
 
-✅ Shows all extracted data in editable fields
+**Acceptance Criteria:**
+- ✅ Generates documents in official standard format
+- ✅ Maintains original form structure
+- ✅ Allows immediate download after generation
 
-✅ Allows modification of any field
+**Priority:** High  
+**Verifiable:** Download generated documents and validate format.
 
-✅ Validates data format in real-time
+#### FR06 - 🛠️ Automatic Error Detection and Correction
+**Requirement:** The system MUST detect common errors in PDF data (invalid license plate formats, VIN errors, inconsistent dates, empty mandatory fields) and suggest automatic corrections where possible.
 
-✅ Requires explicit user confirmation to proceed
+**Acceptance Criteria:**
+- ✅ Detects at least 10 predefined error types using AI
 
-Priority: High
-Verifiable: Edit extracted data and confirm changes in the final form.
+**Priority:** Medium  
+**Verifiable:** Input known errors and confirm detection and suggested fixes.
 
-FR04 - 🖋️ Auto-completion of Administrative Documents
-Requirement: The system MUST use extracted and validated data to automatically complete official documents corresponding to the procedure selected by the user.
+#### FR07 - 👤 Registered User Management
+**Requirement:** The system MUST allow secure login, password recovery via email, and profile updates.
 
-Acceptance Criteria:
+**Acceptance Criteria:**
+- ✅ Registration requires valid email + secure password (≥8 characters)
+- ✅ Secure password recovery with temporary tokens
+- ✅ Allows profile data updates
 
-✅ Correctly maps extracted data to document fields
+**Priority:** High  
+**Verifiable:** Test registration, login, password recovery, and profile update flows.
 
-✅ Automatically completes ≥90% of required fields
+#### FR08 - 🎭 User Type Classification
+**Requirement:** The system MUST allow users to choose their type during registration (citizen or administrator) and adapt the interface accordingly.
 
-✅ Identifies missing fields and marks for manual completion
+**Acceptance Criteria:**
+- ✅ User type options shown during registration
+- ✅ Citizens get basic features; administrators get advanced tools
+- ✅ Interface adapts automatically to role
 
-Priority: High
-Verifiable: Upload PDF → select procedure → confirm form completion.
+**Priority:** High  
+**Verifiable:** Register both types and confirm interface differences.
 
-FR05 - 📄 Downloadable Document Generation
-Requirement: The system MUST generate completed documents in downloadable and printable format, complying with official government standards.
+#### FR09 - 📜 Processed Document History
+**Requirement:** The system MUST keep a searchable history of all uploaded and generated documents per user for at least 2 years.
 
-Acceptance Criteria:
+**Acceptance Criteria:**
+- ✅ Chronological list of processed documents
+- ✅ Re-download previous forms
+- ✅ Search and filtering available
 
-✅ Generates documents in official standard format
+**Priority:** Medium  
+**Verifiable:** Process several documents and confirm history accuracy.
 
-✅ Maintains original form structure
+#### FR10 - 🔔 Internal Notification System
+**Requirement:** The system MUST show non-intrusive notifications for: process completion, detected errors, documents ready for download, and procedure status updates.
 
-✅ Allows immediate download after generation
+**Acceptance Criteria:**
+- ✅ Real-time notifications without page reload
+- ✅ Persistent until marked as read
+- ✅ Different colors/icons per type
+- ✅ Notification history available
 
-Priority: High
-Verifiable: Download generated documents and validate format.
+**Priority:** Medium  
+**Verifiable:** Trigger events and confirm notifications appear correctly.
 
-FR06 - 🛠️ Automatic Error Detection and Correction
-Requirement: The system MUST detect common errors in PDF data (invalid license plate formats, VIN errors, inconsistent dates, empty mandatory fields) and suggest automatic corrections where possible.
+#### FR11 - 🛠️ Administrative Panel
+**Requirement:** Administrators MUST be able to manage users, view logs, monitor usage statistics, and configure system parameters.
 
-Acceptance Criteria:
+**Acceptance Criteria:**
+- ✅ Admin-only access
+- ✅ Dashboard with key metrics
+- ✅ CRUD for users
+- ✅ Export logs/reports in CSV/PDF
 
-✅ Detects at least 10 predefined error types using AI
+**Priority:** Medium  
+**Verifiable:** Access admin panel and use all management tools.
 
-Priority: Medium
-Verifiable: Input known errors and confirm detection and suggested fixes.
+#### FR12 - 🕵️ PDF Authenticity Validation
+**Requirement:** The system MUST validate PDF authenticity and structure, including official format verification, alteration detection, and metadata validation.
 
-FR07 - 👤 Registered User Management
-Requirement: The system MUST allow secure login, password recovery via email, and profile updates.
+**Acceptance Criteria:**
+- ✅ Rejects non-compliant PDFs
+- ✅ Detects altered/corrupted files
+- ✅ Validates minimum required fields
+- ✅ Displays specific error messages
 
-Acceptance Criteria:
+**Priority:** High  
+**Verifiable:** Upload valid, invalid, and altered PDFs and check responses.
 
-✅ Registration requires valid email + secure password (≥8 characters)
+#### FR13 - 📑 Support for Multiple Document Types
+**Requirement:** The system MUST generate different types of administrative documents (mandate contract, form, purchase-sale contract) based on procedure type.
 
-✅ Secure password recovery with temporary tokens
+**Acceptance Criteria:**
+- ✅ At least 3 form types available
+- ✅ Template selection based on procedure
+- ✅ Specific validations per form type
+- ✅ Ability to add new types via configuration
 
-✅ Allows profile data updates
+**Priority:** High  
+**Verifiable:** Select different procedures and confirm proper form generation.
 
-Priority: High
-Verifiable: Test registration, login, password recovery, and profile update flows.
+#### FR14 - 🔐 Role-based Permission System
+**Requirement:** The system MUST restrict features according to role (citizen vs. administrator).
 
-FR08 - 🎭 User Type Classification
-Requirement: The system MUST allow users to choose their type during registration (citizen or administrator) and adapt the interface accordingly.
+**Acceptance Criteria:**
+- ✅ Clear roles with defined permissions
+- ✅ Interface shows only allowed options
+- ✅ Permission validation in frontend and backend
+- ✅ Access denial with explanatory message
 
-Acceptance Criteria:
+**Priority:** High  
+**Verifiable:** Attempt restricted actions with different roles.
 
-✅ User type options shown during registration
+#### FR15 - 📥 Multi-format Download
+**Requirement:** The system MUST allow downloading generated forms in PDF and optionally DOCX, keeping official structure in both.
 
-✅ Citizens get basic features; administrators get advanced tools
+**Acceptance Criteria:**
+- ✅ PDF always available
+- ✅ DOCX optional
+- ✅ Data integrity maintained
+- ✅ File names include date and procedure type
 
-✅ Interface adapts automatically to role
+**Priority:** Medium  
+**Verifiable:** Download in both formats and validate.
 
-Priority: High
-Verifiable: Register both types and confirm interface differences.
+#### FR16 - 🛡️ Data Security and Privacy
+**Requirement:** The system MUST protect personal data and documents with encryption, access control, auditing, and compliance with applicable regulations.
 
-FR09 - 📜 Processed Document History
-Requirement: The system MUST keep a searchable history of all uploaded and generated documents per user for at least 2 years.
+**Acceptance Criteria:**
+- ✅ AES-256 encryption for sensitive data
+- ✅ Audit logs of all access
+- ✅ Configurable retention policies
+- ✅ GDPR, CCPA, Law 1581 compliance
 
-Acceptance Criteria:
+**Priority:** Critical  
+**Verifiable:** Security audit and compliance review.
 
-✅ Chronological list of processed documents
+#### FR17 - 🗂️ Document Version Control
+**Requirement:** The system MUST keep version history of generated documents for at least 7 years.
 
-✅ Re-download previous forms
+**Acceptance Criteria:**
+- ✅ Unique timestamp for each version
+- ✅ Version history accessible to users
+- ✅ Download any previous version
+- ✅ Visual comparison between versions
 
-✅ Search and filtering available
+**Priority:** Medium  
+**Verifiable:** Generate multiple versions and confirm complete history access.
 
-Priority: Medium
-Verifiable: Process several documents and confirm history accuracy.
+---
 
-FR10 - 🔔 Internal Notification System
-Requirement: The system MUST show non-intrusive notifications for: process completion, detected errors, documents ready for download, and procedure status updates.
+### ⚡ 3.2. Performance Requirements
 
-Acceptance Criteria:
+#### PR01 - ⏱️ Data Extraction Time
+**Requirement:** The system MUST process and extract data from PDF documents in a maximum time of 30 seconds for files up to 10 MB, and 60 seconds for files up to 50 MB, measured from upload completion to presentation of extracted data to the user.
 
-✅ Real-time notifications without page reload
+**Acceptance Criteria:**
+- ✅ 95% of extractions completed within the time limit
+- ✅ Visible progress indicator during processing
+- ✅ Specific error message for timeouts
 
-✅ Persistent until marked as read
+**Priority:** High  
+**Verification Method:** Automated response time measurement with performance testing tools using PDF files of different sizes and complexities.
 
-✅ Different colors/icons per type
+#### PR02 - ⚡ Interface Response Time
+**Requirement:** The system MUST respond to user interactions in < 2 seconds for basic operations (navigation, page loading) and < 5 seconds for complex operations (form generation).
 
-✅ Notification history available
+**Acceptance Criteria:**
+- ✅ Page loading time < 2 seconds
+- ✅ Form generation time < 5 seconds
 
-Priority: Medium
-Verifiable: Trigger events and confirm notifications appear correctly.
+**Priority:** Medium  
+**Verification Method:** Measurement with web profiling tools (Chrome DevTools, GTmetrix) under normal load conditions.
 
-FR11 - 🛠️ Administrative Panel
-Requirement: Administrators MUST be able to manage users, view logs, monitor usage statistics, and configure system parameters.
+---
 
-Acceptance Criteria:
+### 🔒 3.3. Security Requirements
 
-✅ Admin-only access
+#### SR01 - 🔐 Communication Encryption
+**Requirement:** The system MUST use SSL/TLS v1.2+ to encrypt ALL communications between client and server, including PDF file transfer and form data.
 
-✅ Dashboard with key metrics
+**Acceptance Criteria:**
+- ✅ Mandatory HTTPS on all endpoints
+- ✅ Valid & auto-renewable SSL certificates
+- ✅ Automatic HTTP → HTTPS redirection
+- ✅ Perfect Forward Secrecy enabled
+- ✅ Secure cipher suites only (no RC4, DES, 3DES)
 
-✅ CRUD for users
+**Priority:** Critical  
+**Verification Method:** Analysis with SSL Labs, Nmap, Wireshark to verify TLS configuration and absence of vulnerabilities.
 
-✅ Export logs/reports in CSV/PDF
+#### SR02 - 📜 Data Protection Regulatory Compliance
+**Requirement:** The system MUST fully comply with GDPR, CCPA, and Colombia's Law 1581/2012 regarding handling, storage, and processing of personal data.
 
-Priority: Medium
-Verifiable: Access admin panel and use all management tools.
+**Acceptance Criteria:**
+- ✅ Explicit consent for personal data processing
+- ✅ Right to be forgotten (data deletion on request)
+- ✅ Data portability in structured format
+- ✅ Breach notification within 72 hours
+- ✅ Data Protection Officer (DPO) assigned
+- ✅ Processing activity records maintained
+- ✅ Privacy by Design principles implemented
 
-FR12 - 🕵️ PDF Authenticity Validation
-Requirement: The system MUST validate PDF authenticity and structure, including official format verification, alteration detection, and metadata validation.
+**Priority:** Critical  
+**Verification Method:** Legal audit & compliance certification by an independent third party.
 
-Acceptance Criteria:
+#### SR03 - 🔑 Authentication and Access Control
+**Requirement:** The system MUST implement role-based access control with strong password policies and secure session management.
 
-✅ Rejects non-compliant PDFs
+**Acceptance Criteria:**
+- ✅ Passwords min. 8 characters, mixed case, numbers, symbols
+- ✅ All access & permission changes logged
 
-✅ Detects altered/corrupted files
+**Priority:** High  
+**Verification Method:** Penetration testing for authentication and automated testing of access policies.
 
-✅ Validates minimum required fields
+---
 
-✅ Displays specific error messages
+### 🖥️ 3.4. Usability Requirements
 
-Priority: High
-Verifiable: Upload valid, invalid, and altered PDFs and check responses.
+#### UR01 - 🧩 Interface Intuitiveness
+**Requirement:** The system MUST allow new users to complete the upload and data extraction process without prior training, with a learning curve ≤ 10 minutes.
 
-FR13 - 📑 Support for Multiple Document Types
-Requirement: The system MUST generate different types of administrative documents (mandate contract, form, purchase-sale contract) based on procedure type.
+**Acceptance Criteria:**
+- ✅ Intuitive workflow (max 5 main steps)
+- ✅ Tooltips & contextual help
+- ✅ Clear & actionable error messages
+- ✅ Confirmations before destructive actions
+- ✅ Breadcrumb navigation
+- ✅ ≥80% of new users complete process without external help
 
-Acceptance Criteria:
+**Priority:** High  
+**Verification Method:** Usability testing with real users, measuring success rate and completion time.
 
-✅ At least 3 form types available
+---
 
-✅ Template selection based on procedure
+### 📈 3.5. Scalability Requirements
 
-✅ Specific validations per form type
+#### ESR01 - 👥 Concurrent User Capacity
+**Requirement:** The system MUST support up to 1,000 monthly users with a maximum of 50 concurrent users without performance degradation exceeding 20%.
 
-✅ Ability to add new types via configuration
+**Acceptance Criteria:**
+- ✅ Response time < 5 seconds with 50 concurrent users
+- ✅ 0% timeout errors under normal load
+- ✅ Controlled degradation under overload (user queue)
+- ✅ Auto-scaling for demand peaks
+- ✅ Real-time performance monitoring
 
-Priority: High
-Verifiable: Select different procedures and confirm proper form generation.
+**Priority:** High  
+**Verification Method:** Load testing (JMeter, LoadRunner) simulating realistic usage patterns.
 
-FR14 - 🔐 Role-based Permission System
-Requirement: The system MUST restrict features according to role (citizen vs. administrator).
+---
 
-Acceptance Criteria:
+### 🛠️ 3.6. Maintainability Requirements
 
-✅ Clear roles with defined permissions
+#### MR01 - 📋 Documentation and Logging
+**Requirement:** The system MUST generate detailed logs of all critical operations and maintain updated technical documentation for maintenance and debugging.
 
-✅ Interface shows only allowed options
+**Acceptance Criteria:**
+- ✅ Structured logs in JSON format with levels (DEBUG, INFO, WARN, ERROR)
+- ✅ Real-time monitoring dashboard
+- ✅ Troubleshooting guides for common errors
+- ✅ System performance & usage metrics available
 
-✅ Permission validation in frontend and backend
+**Priority:** Medium  
+**Verification Method:** Review of generated logs & validation by an independent development team.
 
-✅ Access denial with explanatory message
+---
 
-Priority: High
-Verifiable: Attempt restricted actions with different roles.
+### 🗄️ 3.7. Logical Database Requirements
 
-FR15 - 📥 Multi-format Download
-Requirement: The system MUST allow downloading generated forms in PDF and optionally DOCX, keeping official structure in both.
+#### 📦 Types of Information Used by Various Functions
+**Requirement:** The database must store:
+- 🚗 Vehicle info (license plate, VIN, model, brand, owner, procedure history)
+- 👤 User info (name, email, user type, password)
+- 📄 Document info (PDF files, status of generated forms)
 
-Acceptance Criteria:
+**Verifiable:** Query database tables containing vehicle, user, and document data.
 
-✅ PDF always available
+#### 📆 Frequency of Use
+**Requirement:** Vehicle and user data must be consulted daily to validate form data and search previous records.
 
-✅ DOCX optional
+**Verifiable:** Analyze database queries to identify most frequent lookups.
 
-✅ Data integrity maintained
+#### 🔍 Access Capabilities
+**Requirement:** The database must support efficient SQL queries for validation, editing, and record retrieval by both users and administrators.
 
-✅ File names include date and procedure type
+**Verifiable:** Execute queries to ensure adequate response times.
 
-Priority: Medium
-Verifiable: Download in both formats and validate.
+#### 🧩 Data Entities and Their Relationships
+**Requirement:** The database must contain:
+- 🚗 Vehicle (linked to owner & documents)
+- 👤 User (linked to user type, procedure history, & forms)
+- 📄 Document (linked to vehicles & users)
 
-FR16 - 🛡️ Data Security and Privacy
-Requirement: The system MUST protect personal data and documents with encryption, access control, auditing, and compliance with applicable regulations.
+**Verifiable:** Review ER model showing relationships between entities.
 
-Acceptance Criteria:
+#### 🛡️ Integrity Constraints
+**Requirement:**
+- Unique Primary Keys for each record (vehicle, user, document)
+- Foreign Keys to maintain relationships (e.g., a vehicle must have an associated owner)
 
-✅ AES-256 encryption for sensitive data
+**Verifiable:** Test insertion to ensure no duplicate or inconsistent records.
 
-✅ Audit logs of all access
+#### 📂 Data Retention Requirements
+**Requirement:**
+- Vehicle & user data retained for ≥5 years to comply with legal requirements
+- Generated documents stored indefinitely unless deletion is requested
 
-✅ Configurable retention policies
+**Verifiable:** Check data retention policies and audit compliance.
 
-✅ GDPR, CCPA, Law 1581 compliance
+---
 
-Priority: Critical
-Verifiable: Security audit and compliance review.
+### 📏 3.8. Constraints
 
-FR17 - 🗂️ Document Version Control
-Requirement: The system MUST keep version history of generated documents for at least 7 years.
-
-Acceptance Criteria:
-
-✅ Unique timestamp for each version
-
-✅ Version history accessible to users
-
-✅ Download any previous version
-
-✅ Visual comparison between versions
-
-Priority: Medium
-Verifiable: Generate multiple versions and confirm complete history access.
-
-📊 3.2. Usability Requirements
-⚡ Performance Requirements
-PR01 - ⏱️ Data Extraction Time
-Requirement: The system MUST process and extract data from PDF documents in a maximum time of 30 seconds for files up to 10 MB, and 60 seconds for files up to 50 MB, measured from upload completion to presentation of extracted data to the user.
-
-Acceptance Criteria:
-
-✅ 95% of extractions completed within the time limit
-
-✅ Visible progress indicator during processing
-
-✅ Specific error message for timeouts
-
-Priority: High
-Verification Method: Automated response time measurement with performance testing tools using PDF files of different sizes and complexities.
-
-PR02 - ⚡ Interface Response Time
-Requirement: The system MUST respond to user interactions in < 2 seconds for basic operations (navigation, page loading) and < 5 seconds for complex operations (form generation).
-
-Acceptance Criteria:
-
-✅ Page loading time < 2 seconds
-
-✅ Form generation time < 5 seconds
-
-Priority: Medium
-Verification Method: Measurement with web profiling tools (Chrome DevTools, GTmetrix) under normal load conditions.
-
-🔒 Security Requirements
-SR01 - 🔐 Communication Encryption
-Requirement: The system MUST use SSL/TLS v1.2+ to encrypt ALL communications between client and server, including PDF file transfer and form data.
-
-Acceptance Criteria:
-
-✅ Mandatory HTTPS on all endpoints
-
-✅ Valid & auto-renewable SSL certificates
-
-✅ Automatic HTTP → HTTPS redirection
-
-✅ Perfect Forward Secrecy enabled
-
-✅ Secure cipher suites only (no RC4, DES, 3DES)
-
-Priority: Critical
-Verification Method: Analysis with SSL Labs, Nmap, Wireshark to verify TLS configuration and absence of vulnerabilities.
-
-SR02 - 📜 Data Protection Regulatory Compliance
-Requirement: The system MUST fully comply with GDPR, CCPA, and Colombia’s Law 1581/2012 regarding handling, storage, and processing of personal data.
-
-Acceptance Criteria:
-
-✅ Explicit consent for personal data processing
-
-✅ Right to be forgotten (data deletion on request)
-
-✅ Data portability in structured format
-
-✅ Breach notification within 72 hours
-
-✅ Data Protection Officer (DPO) assigned
-
-✅ Processing activity records maintained
-
-✅ Privacy by Design principles implemented
-
-Priority: Critical
-Verification Method: Legal audit & compliance certification by an independent third party.
-
-SR03 - 🔑 Authentication and Access Control
-Requirement: The system MUST implement role-based access control with strong password policies and secure session management.
-
-Acceptance Criteria:
-
-✅ Passwords min. 8 characters, mixed case, numbers, symbols
-
-✅ All access & permission changes logged
-
-Priority: High
-Verification Method: Penetration testing for authentication and automated testing of access policies.
-
-🖥️ Usability Requirements
-UR01 - 🧩 Interface Intuitiveness
-Requirement: The system MUST allow new users to complete the upload and data extraction process without prior training, with a learning curve ≤ 10 minutes.
-
-Acceptance Criteria:
-
-✅ Intuitive workflow (max 5 main steps)
-
-✅ Tooltips & contextual help
-
-✅ Clear & actionable error messages
-
-✅ Confirmations before destructive actions
-
-✅ Breadcrumb navigation
-
-✅ ≥80% of new users complete process without external help
-
-Priority: High
-Verification Method: Usability testing with real users, measuring success rate and completion time.
-
-📈 Scalability Requirements
-ESR01 - 👥 Concurrent User Capacity
-Requirement: The system MUST support up to 1,000 monthly users with a maximum of 50 concurrent users without performance degradation exceeding 20%.
-
-Acceptance Criteria:
-
-✅ Response time < 5 seconds with 50 concurrent users
-
-✅ 0% timeout errors under normal load
-
-✅ Controlled degradation under overload (user queue)
-
-✅ Auto-scaling for demand peaks
-
-✅ Real-time performance monitoring
-
-Priority: High
-Verification Method: Load testing (JMeter, LoadRunner) simulating realistic usage patterns.
-
-🛠️ Maintainability Requirements
-MR01 - 📋 Documentation and Logging
-Requirement: The system MUST generate detailed logs of all critical operations and maintain updated technical documentation for maintenance and debugging.
-
-Acceptance Criteria:
-
-✅ Structured logs in JSON format with levels (DEBUG, INFO, WARN, ERROR)
-
-✅ Real-time monitoring dashboard
-
-✅ Troubleshooting guides for common errors
-
-✅ System performance & usage metrics available
-
-Priority: Medium
-Verification Method: Review of generated logs & validation by an independent development team.
-
-🗄️ 3.3. Logical Database Requirements
-📦 Types of Information Used by Various Functions
-Requirement: The database must store:
-
-🚗 Vehicle info (license plate, VIN, model, brand, owner, procedure history)
-
-👤 User info (name, email, user type, password)
-
-📄 Document info (PDF files, status of generated forms)
-
-Verifiable: Query database tables containing vehicle, user, and document data.
-
-📆 Frequency of Use
-Requirement: Vehicle and user data must be consulted daily to validate form data and search previous records.
-
-Verifiable: Analyze database queries to identify most frequent lookups.
-
-🔍 Access Capabilities
-Requirement: The database must support efficient SQL queries for validation, editing, and record retrieval by both users and administrators.
-
-Verifiable: Execute queries to ensure adequate response times.
-
-🧩 Data Entities and Their Relationships
-Requirement: The database must contain:
-
-🚗 Vehicle (linked to owner & documents)
-
-👤 User (linked to user type, procedure history, & forms)
-
-📄 Document (linked to vehicles & users)
-
-Verifiable: Review ER model showing relationships between entities.
-
-🛡️ Integrity Constraints
-Requirement:
-
-Unique Primary Keys for each record (vehicle, user, document)
-
-Foreign Keys to maintain relationships (e.g., a vehicle must have an associated owner)
-
-Verifiable: Test insertion to ensure no duplicate or inconsistent records.
-
-📂 Data Retention Requirements
-Requirement:
-
-Vehicle & user data retained for ≥5 years to comply with legal requirements
-
-Generated documents stored indefinitely unless deletion is requested
-
-Verifiable: Check data retention policies and audit compliance.
-
-📏 3.4. Constraints
-R01 - 📂 PDF File Usage: Only PDF files accepted as input for data extraction.
-
-R02 - 🇪🇸 Primary Language: User interface must be entirely in Spanish.
-
-R03 - 📜 Legal Compliance: Must comply with Colombia’s Law 1581/2012 on personal data protection.
-
-R07 - 🆔 Unique Identification: Each user identified by ID card number or NIT (RUNT formats).
-
-R08 - 📑 Legal Format: Generated documents must comply with Ministry of Transportation formats.
-
-R09 - 🌐 Browser Accessibility: System must be accessible via updated browsers.
+- **R01** - 📂 **PDF File Usage:** Only PDF files accepted as input for data extraction.
+- **R02** - 🇪🇸 **Primary Language:** User interface must be entirely in Spanish.
+- **R03** - 📜 **Legal Compliance:** Must comply with Colombia's Law 1581/2012 on personal data protection.
+- **R07** - 🆔 **Unique Identification:** Each user identified by ID card number or NIT (RUNT formats).
+- **R08** - 📑 **Legal Format:** Generated documents must comply with Ministry of Transportation formats.
+- **R09** - 🌐 **Browser Accessibility:** System must be accessible via updated browsers.
