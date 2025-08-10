@@ -505,167 +505,204 @@ Acceptance Criteria:
 Priority: Medium
 Verifiable: Generate multiple versions and confirm complete history access.
 
-## 3.2. Usability Requirements
+📊 3.2. Usability Requirements
+⚡ Performance Requirements
+PR01 - ⏱️ Data Extraction Time
+Requirement: The system MUST process and extract data from PDF documents in a maximum time of 30 seconds for files up to 10 MB, and 60 seconds for files up to 50 MB, measured from upload completion to presentation of extracted data to the user.
 
-### Performance Requirements
+Acceptance Criteria:
 
-#### PR01 - Data Extraction Time
-**Requirement:** The system MUST process and extract data from PDF documents in a maximum time of 30 seconds for files up to 10MB, and 60 seconds for files up to 50MB, measured from upload completion to presentation of extracted data to the user.
+✅ 95% of extractions completed within the time limit
 
-**Acceptance Criteria:**
-- 95% of extractions completed within time limit
-- Visible progress indicator during processing
-- Specific error message for timeouts
+✅ Visible progress indicator during processing
 
-**Priority:** High  
-**Verification Method:** Automated response time measurement using performance testing tools with PDF files of different sizes and complexities.
+✅ Specific error message for timeouts
 
-#### PR02 - Interface Response Time
-**Requirement:** The system MUST respond to user interactions in less than 2 seconds for basic operations (navigation, page loading) and less than 5 seconds for complex operations (form generation).
+Priority: High
+Verification Method: Automated response time measurement with performance testing tools using PDF files of different sizes and complexities.
 
-**Acceptance Criteria:**
-- Page loading time < 2 seconds
-- Form generation time < 5 seconds
+PR02 - ⚡ Interface Response Time
+Requirement: The system MUST respond to user interactions in < 2 seconds for basic operations (navigation, page loading) and < 5 seconds for complex operations (form generation).
 
-**Priority:** Medium  
-**Verification Method:** Measurement with web profiling tools (Chrome DevTools, GTmetrix) under normal load conditions.
+Acceptance Criteria:
 
-### Security Requirements
+✅ Page loading time < 2 seconds
 
-#### SR01 - Communication Encryption
-**Requirement:** The system MUST use SSL/TLS protocols version 1.2 or higher to encrypt ALL communications between client and server, including PDF file transfer and form data.
+✅ Form generation time < 5 seconds
 
-**Acceptance Criteria:**
-- Mandatory HTTPS implementation on all endpoints
-- Valid and automatically renewable SSL certificates
-- Automatic HTTP to HTTPS redirection
-- Perfect Forward Secrecy enabled
-- Secure cipher suites only (no RC4, DES, 3DES)
+Priority: Medium
+Verification Method: Measurement with web profiling tools (Chrome DevTools, GTmetrix) under normal load conditions.
 
-**Priority:** Critical  
-**Verification Method:** Analysis with specialized tools (SSL Labs, Nmap, Wireshark) to verify SSL/TLS configuration and absence of vulnerabilities.
+🔒 Security Requirements
+SR01 - 🔐 Communication Encryption
+Requirement: The system MUST use SSL/TLS v1.2+ to encrypt ALL communications between client and server, including PDF file transfer and form data.
 
-#### SR02 - Data Protection Regulatory Compliance
-**Requirement:** The system MUST fully comply with GDPR (European Union), CCPA (California), and Law 1581 of 2012 (Colombia) regulations regarding handling, storage, and processing of personal data.
+Acceptance Criteria:
 
-**Acceptance Criteria:**
-- Explicit consent for personal data processing
-- Right to be forgotten implemented (data deletion on request)
-- Data portability in structured format
-- Security breach notification within 72 hours
-- Data Protection Officer (DPO) designation
-- Data processing activity records
-- Privacy by Design implemented in architecture
+✅ Mandatory HTTPS on all endpoints
 
-**Priority:** Critical  
-**Verification Method:** Specialized legal audit on data protection and compliance certification by independent third party.
+✅ Valid & auto-renewable SSL certificates
 
-#### SR03 - Authentication and Access Control
-**Requirement:** The system MUST implement role-based access control with robust password policies and secure session management.
+✅ Automatic HTTP → HTTPS redirection
 
-**Acceptance Criteria:**
-- Passwords minimum 8 characters with complexity (uppercase, lowercase, numbers, symbols)
-- Log of all access and permission changes
+✅ Perfect Forward Secrecy enabled
 
-**Priority:** High  
-**Verification Method:** Specific penetration testing for authentication and automated testing of access policies.
+✅ Secure cipher suites only (no RC4, DES, 3DES)
 
-### Usability Requirements
+Priority: Critical
+Verification Method: Analysis with SSL Labs, Nmap, Wireshark to verify TLS configuration and absence of vulnerabilities.
 
-#### UR01 - Interface Intuitiveness
-**Requirement:** The system MUST allow new users to successfully complete the upload and data extraction process without prior training, with a maximum learning curve of 10 minutes.
+SR02 - 📜 Data Protection Regulatory Compliance
+Requirement: The system MUST fully comply with GDPR, CCPA, and Colombia’s Law 1581/2012 regarding handling, storage, and processing of personal data.
 
-**Acceptance Criteria:**
-- Intuitive workflow with maximum 5 main steps
-- Tooltips and contextual help available
-- Clear and actionable error messages
-- Confirmations before destructive actions
-- Breadcrumbs for clear navigation
-- 80% of new users complete process without external help
+Acceptance Criteria:
 
-**Priority:** High  
-**Verification Method:** Usability testing with real users, measuring success rate and task completion time.
+✅ Explicit consent for personal data processing
 
-### Scalability Requirements
+✅ Right to be forgotten (data deletion on request)
 
-#### ESR01 - Concurrent User Capacity
-**Requirement:** The system MUST support up to 1,000 unique monthly users with a maximum of 50 concurrent simultaneous users without performance degradation exceeding 20%.
+✅ Data portability in structured format
 
-**Acceptance Criteria:**
-- Response time < 5 seconds with 50 concurrent users
-- 0% timeout errors under normal load
-- Controlled degradation under overload (user queue)
-- Auto-scaling configured for demand peaks
-- Real-time performance monitoring
+✅ Breach notification within 72 hours
 
-**Priority:** High  
-**Verification Method:** Load testing with tools like JMeter or LoadRunner, simulating realistic usage patterns during sustained periods.
+✅ Data Protection Officer (DPO) assigned
 
-### Maintainability Requirements
+✅ Processing activity records maintained
 
-#### MR01 - Documentation and Logging
-**Requirement:** The system MUST generate detailed logs of all critical operations and maintain updated technical documentation to facilitate maintenance and debugging.
+✅ Privacy by Design principles implemented
 
-**Acceptance Criteria:**
-- Structured logs in JSON format with levels (DEBUG, INFO, WARN, ERROR)
-- Real-time monitoring dashboard
-- Troubleshooting guides for common errors
-- System performance and usage metrics
+Priority: Critical
+Verification Method: Legal audit & compliance certification by an independent third party.
 
-**Priority:** Medium  
-**Verification Method:** Review of generated logs and documentation validation by independent development team.
+SR03 - 🔑 Authentication and Access Control
+Requirement: The system MUST implement role-based access control with strong password policies and secure session management.
 
-## 3.3. Logical Database Requirements
+Acceptance Criteria:
 
-### Types of Information Used by Various Functions
-**Requirement:** The database must store information about vehicles (license plate, VIN, model, brand, owner, procedure history), users (name, email, user type, password), and documents (PDF files, status of generated forms).
+✅ Passwords min. 8 characters, mixed case, numbers, symbols
 
-**Verifiable:** Can be verified by querying tables containing vehicle, user, and document data.
+✅ All access & permission changes logged
 
-### Frequency of Use
-**Requirement:** Information about vehicles and users must be consulted with high frequency (daily) to validate data in forms and perform searches of previous records.
+Priority: High
+Verification Method: Penetration testing for authentication and automated testing of access policies.
 
-**Verifiable:** Can be verified through analysis of the most frequent queries made to the database.
+🖥️ Usability Requirements
+UR01 - 🧩 Interface Intuitiveness
+Requirement: The system MUST allow new users to complete the upload and data extraction process without prior training, with a learning curve ≤ 10 minutes.
 
-### Access Capabilities
-**Requirement:** The database must allow access to data through efficient SQL queries to facilitate validation, editing, and recovery of records by users and administrators.
+Acceptance Criteria:
 
-**Verifiable:** Can be verified through query execution tests in the database to ensure adequate response times.
+✅ Intuitive workflow (max 5 main steps)
 
-### Data Entities and Their Relationships
-**Requirement:** The database must contain the following entities:
-- Vehicle (related to owner and generated documents)
-- User (related to user type, procedure history, and generated forms)
-- Document (related to corresponding vehicles and users)
+✅ Tooltips & contextual help
 
-**Verifiable:** Can be verified through an entity-relationship (ER) model showing relationships between database entities.
+✅ Clear & actionable error messages
 
-### Integrity Constraints
-**Requirement:** The database must apply integrity constraints, such as unique primary keys for each record (vehicle, user, document), and foreign keys to maintain relationships between entities (e.g., a vehicle must be associated with an owner).
+✅ Confirmations before destructive actions
 
-**Verifiable:** Can be verified through implementation of database constraints and data insertion tests to ensure no duplicate or inconsistent records are entered.
+✅ Breadcrumb navigation
 
-### Data Retention Requirements
-**Requirement:** The database must retain vehicle and user data for a minimum of 5 years to comply with legal storage and audit requirements. Generated documents must be stored indefinitely, unless deletion is requested.
+✅ ≥80% of new users complete process without external help
 
-**Verifiable:** Can be verified through implementation of data retention policies and audits to ensure data is preserved and deleted according to established policies.
+Priority: High
+Verification Method: Usability testing with real users, measuring success rate and completion time.
 
-## 3.4. Constraints
+📈 Scalability Requirements
+ESR01 - 👥 Concurrent User Capacity
+Requirement: The system MUST support up to 1,000 monthly users with a maximum of 50 concurrent users without performance degradation exceeding 20%.
 
-### R01. PDF File Usage
-**Description:** The system must accept only PDF format files as input for the data extraction process.
+Acceptance Criteria:
 
-### R02. Primary Language
-**Description:** The user interface must be completely in Spanish, given that the target audience is Spanish-speaking.
+✅ Response time < 5 seconds with 50 concurrent users
 
-### R03. Legal Compliance
-**Description:** The system must comply with Law 1581 of 2012 on personal data protection in Colombia.
+✅ 0% timeout errors under normal load
 
-### R07. Unique Identification
-**Description:** Each user must be identified by an ID card number or NIT, according to RUNT formats.
+✅ Controlled degradation under overload (user queue)
 
-### R08. Legal Format
-**Description:** Generated documents (mandates, contracts, forms) must comply with formats required by the Colombian Ministry of Transportation.
+✅ Auto-scaling for demand peaks
 
-### R09. Browser Accessibility
-**Description:** The system must be accessible through updated web browsers, without requiring external plugins or extensions.
+✅ Real-time performance monitoring
+
+Priority: High
+Verification Method: Load testing (JMeter, LoadRunner) simulating realistic usage patterns.
+
+🛠️ Maintainability Requirements
+MR01 - 📋 Documentation and Logging
+Requirement: The system MUST generate detailed logs of all critical operations and maintain updated technical documentation for maintenance and debugging.
+
+Acceptance Criteria:
+
+✅ Structured logs in JSON format with levels (DEBUG, INFO, WARN, ERROR)
+
+✅ Real-time monitoring dashboard
+
+✅ Troubleshooting guides for common errors
+
+✅ System performance & usage metrics available
+
+Priority: Medium
+Verification Method: Review of generated logs & validation by an independent development team.
+
+🗄️ 3.3. Logical Database Requirements
+📦 Types of Information Used by Various Functions
+Requirement: The database must store:
+
+🚗 Vehicle info (license plate, VIN, model, brand, owner, procedure history)
+
+👤 User info (name, email, user type, password)
+
+📄 Document info (PDF files, status of generated forms)
+
+Verifiable: Query database tables containing vehicle, user, and document data.
+
+📆 Frequency of Use
+Requirement: Vehicle and user data must be consulted daily to validate form data and search previous records.
+
+Verifiable: Analyze database queries to identify most frequent lookups.
+
+🔍 Access Capabilities
+Requirement: The database must support efficient SQL queries for validation, editing, and record retrieval by both users and administrators.
+
+Verifiable: Execute queries to ensure adequate response times.
+
+🧩 Data Entities and Their Relationships
+Requirement: The database must contain:
+
+🚗 Vehicle (linked to owner & documents)
+
+👤 User (linked to user type, procedure history, & forms)
+
+📄 Document (linked to vehicles & users)
+
+Verifiable: Review ER model showing relationships between entities.
+
+🛡️ Integrity Constraints
+Requirement:
+
+Unique Primary Keys for each record (vehicle, user, document)
+
+Foreign Keys to maintain relationships (e.g., a vehicle must have an associated owner)
+
+Verifiable: Test insertion to ensure no duplicate or inconsistent records.
+
+📂 Data Retention Requirements
+Requirement:
+
+Vehicle & user data retained for ≥5 years to comply with legal requirements
+
+Generated documents stored indefinitely unless deletion is requested
+
+Verifiable: Check data retention policies and audit compliance.
+
+📏 3.4. Constraints
+R01 - 📂 PDF File Usage: Only PDF files accepted as input for data extraction.
+
+R02 - 🇪🇸 Primary Language: User interface must be entirely in Spanish.
+
+R03 - 📜 Legal Compliance: Must comply with Colombia’s Law 1581/2012 on personal data protection.
+
+R07 - 🆔 Unique Identification: Each user identified by ID card number or NIT (RUNT formats).
+
+R08 - 📑 Legal Format: Generated documents must comply with Ministry of Transportation formats.
+
+R09 - 🌐 Browser Accessibility: System must be accessible via updated browsers.
