@@ -479,3 +479,13 @@ The source code will be delivered in a private repository (e.g., GitLab/GitHub) 
 - **R07** - 🆔 **Unique Identification:** Each user identified by ID card number or NIT (RUNT formats).
 - **R08** - 📑 **Legal Format:** Generated documents must comply with Ministry of Transportation formats.
 - **R09** - 🌐 **Browser Accessibility:** System must be accessible via updated browsers.
+
+---
+
+##  4. Video
+**Link al video:** https://eafit-my.sharepoint.com/:v:/g/personal/efcortesr_eafit_edu_co/Edeal6MDWDROrAB91BoNVLcBvqndyRqVCr_kC4oupN2cDw?e=eE3ibU
+
+---
+
+##  5. Project management
+- Check this into the wiki repository
