@@ -90,6 +90,7 @@ ReportLab → PDF (Formulario, Contrato Compraventa, Contrato Mandato).
 ### 1.2. Component Diagram 🧩
 *(Componente / diagrama de clases / módulos — pendiente adjuntar imagen/plantilla en Lucidchart o Mermaid en el Wiki)*
 
+
 ---
 
 ### 1.3. Data Model 🗄️
@@ -175,4 +176,5 @@ CREATE TABLE formulario_tramite (
 
 ### 4. Video:
 
-### 5: Documento de la entrega completo:
+### 5: Documento de la entrega completo: 
+https://docs.google.com/document/d/1Q-P7CsrclbGtkkbCmI8eFSeZTwTPvKe2/edit?usp=sharing&ouid=106501886619489575242&rtpof=true&sd=true
