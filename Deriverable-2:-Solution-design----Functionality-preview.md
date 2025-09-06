@@ -173,6 +173,7 @@ CREATE TABLE formulario_tramite (
     FOREIGN KEY (id_propietario) REFERENCES persona(id_persona),
     FOREIGN KEY (id_comprador) REFERENCES persona(id_persona)
 );
+```
 
 ### 4. Video:
 
