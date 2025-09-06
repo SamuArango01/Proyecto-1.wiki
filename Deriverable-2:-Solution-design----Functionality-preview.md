@@ -1,8 +1,4 @@
-# Deliverable 2: Solution design + Functionality preview ✨
 
-Create a GitHub Wiki entry (NOT an attachment) with the items requested in this template
-
-All notes containing explanations and examples for filling out the template should be deleted and replaced by the project information.
 
 ____________________________________________________________
 
