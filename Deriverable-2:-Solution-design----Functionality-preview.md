@@ -1,95 +1,92 @@
-
-
 ____________________________________________________________
 
 ## 1. Architecture & Data 🏗️
 
-### 1.1. Deployment Diagram  
-Car2Data es una aplicación web monolítica cliente-servidor diseñada para extraer información de tarjetas de propiedad vehicular colombianas mediante un modelo de IA (Google Gemini), permitir la edición manual de los datos extraídos y generar documentos legales (Formulario, Contrato de Compraventa y Contrato de Mandato).  
-El diagrama de despliegue muestra los nodos, los artefactos software desplegados, las rutas de comunicación y los protocolos empleados.
+### 1.1. Deployment Diagram
+Car2Data is a client-server monolithic web application designed to extract information from Colombian vehicle registration cards using an AI model (Google Gemini), allow manual editing of the extracted data, and generate legal documents (Form, Purchase Agreement, and Mandate Agreement).
+The deployment diagram shows the nodes, the deployed software artifacts, communication routes, and protocols used.
 
 ---
 
-## 2. Mapa de nodos y artefactos 🌐
+## 2. Node and Artifact Map 🌐
 
-### 2.1 Usuario (Cliente)  
-**Nodo:** Usuario (PC / Laptop / Tablet).  
-**Artefacto:** Navegador Web (Google Chrome, Microsoft Edge, Mozilla Firefox).  
-**Rol:**  
-- Subir la imagen de la tarjeta de propiedad.  
-- Revisar y editar datos extraídos.  
-- Iniciar la generación y descarga de documentos PDF.  
-**Comunicación:** HTTPS (puerto 443) hacia el Servidor Web/App.
-
----
-
-### 2.2 Servidor Web/App  
-**Nodo:** Servidor Web/App.  
-**Sistema operativo:** Ubuntu 22.04 LTS | Python 3.13.  
-**Artefactos:**  
-- Django 5.2.4 (Framework Backend, Gunicorn / Django Dev Server).  
-- Módulo Gemini API Client (google-generativeai).  
-- ReportLab 3.x (generador de PDF).  
-- Pillow (procesamiento de imágenes).  
-- Car2Data Application (sistema principal: extracción de datos, edición/validación, generación de documentos, gestión de usuarios, procesamiento en memoria).  
-**Comunicación:**  
-- HTTPS hacia Google Gemini API (puerto 443).  
-- HTTPS hacia/desde el cliente (puerto 443).
+### 2.1 User (Client)
+**Node:** User (PC / Laptop / Tablet).
+**Artifact:** Web Browser (Google Chrome, Microsoft Edge, Mozilla Firefox).
+**Role:**
+- Upload the image of the vehicle registration card.
+- Review and edit extracted data.
+- Initiate the generation and download of PDF documents.
+**Communication:** HTTPS (port 443) to the Web/App Server.
 
 ---
 
-### 2.3 Google Gemini API (servicio externo) 🤖  
-**Nodo:** Google Gemini API (Google Cloud Platform).  
-**Artefacto:** gemini-1.5-flash (AI Model).  
-**Rol:**  
-- Autenticación con API Key.  
-- Análisis de imágenes.  
-- Extracción de texto.  
-**Comunicación:** HTTPS (puerto 443) con el servidor.
+### 2.2 Web/App Server
+**Node:** Web/App Server.
+**Operating System:** Ubuntu 22.04 LTS | Python 3.13.
+**Artifacts:**
+- Django 5.2.4 (Backend Framework, Gunicorn / Django Dev Server).
+- Gemini API Client Module (google-generativeai).
+- ReportLab 3.x (PDF generator).
+- Pillow (image processing).
+- Car2Data Application (main system: data extraction, editing/validation, document generation, user management, in-memory processing).
+**Communication:**
+- HTTPS to Google Gemini API (port 443).
+- HTTPS to/from the client (port 443).
 
 ---
 
-## 3. Protocolos, puertos y tipos de comunicación 🔒
-- **HTTPS:** Secure HTTP, puerto 443.  
-- **REST API:** Servicios RESTful.  
-- **Request/Response:** Flechas de comunicación entre nodos.
+### 2.3 Google Gemini API (external service) 🤖
+**Node:** Google Gemini API (Google Cloud Platform).
+**Artifact:** gemini-1.5-flash (AI Model).
+**Role:**
+- Authentication with API Key.
+- Image analysis.
+- Text extraction.
+**Communication:** HTTPS (port 443) with the server.
 
 ---
 
-## 4. Flujo de Datos del Sistema 🔄
-
-**Carga de Tarjeta de Propiedad:**  
-Cliente → HTTPS → Servidor Django → Procesa imagen con Pillow.
-
-**Extracción de Datos IA:**  
-Servidor Django → HTTPS → Gemini API → Análisis de imagen → Retorno de datos.
-
-**Generación de Documentos:**  
-ReportLab → PDF (Formulario, Contrato Compraventa, Contrato Mandato).
+## 3. Protocols, Ports, and Communication Types 🔒
+- **HTTPS:** Secure HTTP, port 443.
+- **REST API:** RESTful Services.
+- **Request/Response:** Communication arrows between nodes.
 
 ---
 
-## 5. Información del Sistema Car2Data 📚
+## 4. System Data Flow 🔄
 
-**Arquitectura:**  
-- Sistema Web Monolítico Cliente-Servidor.  
-- Backend centralizado en Django 5.2.4.  
-- Sin base de datos (procesamiento en memoria).
+**Upload of Vehicle Registration Card:**
+Client → HTTPS → Django Server → Processes image with Pillow.
 
-**Funcionalidades principales:**  
-- Extracción de datos de tarjeta de propiedad vehicular colombiana.  
-- Edición y validación de datos extraídos.  
-- Generación automática de documentos legales en PDF.  
-- Interfaz web responsive para múltiples dispositivos.
+**AI Data Extraction:**
+Django Server → HTTPS → Gemini API → Image analysis → Data return.
 
-**Seguridad:**  
-- HTTPS/TLS para todas las comunicaciones.
+**Document Generation:**
+ReportLab → PDF (Form, Purchase Agreement, Mandate Agreement).
+
+---
+
+## 5. Car2Data System Information 📚
+
+**Architecture:**
+- Client-Server Monolithic Web System.
+- Backend centralized in Django 5.2.4.
+- No database (in-memory processing).
+
+**Main functionalities:**
+- Data extraction from Colombian vehicle registration cards.
+- Editing and validation of extracted data.
+- Automatic generation of legal documents in PDF.
+- Responsive web interface for multiple devices.
+
+**Security:**
+- HTTPS/TLS for all communications.
 
 ---
 
 ### 1.2. Component Diagram 🧩
-*(Componente / diagrama de clases / módulos — pendiente adjuntar imagen/plantilla en Lucidchart o Mermaid en el Wiki)*
-
+*(Component / class diagram / modules — pending attaching image/template in Lucidchart or Mermaid in the Wiki)*
 
 ---
 
@@ -178,5 +175,5 @@ CREATE TABLE formulario_tramite (
 ### 4. Video:
 https://youtu.be/fcoE9I17sWE
 
-### 5: Documento de la entrega completo: 
+### 5: Complete delivery document:
 https://docs.google.com/document/d/1Q-P7CsrclbGtkkbCmI8eFSeZTwTPvKe2/edit?usp=sharing&ouid=106501886619489575242&rtpof=true&sd=true
