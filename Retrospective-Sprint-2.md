@@ -1,31 +1,29 @@
-# 🌀 Sprint Retrospective Report – Car2Data  
+# 🌀 Sprint Retrospective Report – Car2Data
 
 ## ✅ What should we continue to do (Best practices)?
-| 👍 Best Practice | 💡 Detalle |
+| 👍 Best Practice | 💡 Detail |
 |-----------------|------------|
-| 📄 Mantener documentación clara | Repositorio bien estructurado con README, requirements.txt y commits descriptivos. |
-| 🤝 Reuniones semanales estructuradas | Continuar respondiendo: *qué hice, qué haré, qué obstáculos tengo*. |
-| 🛠️ Uso de herramientas colaborativas | GitHub para control de versiones y Lucidchart para diagramas/mockups. |
-| 🔒 Seguridad en comunicaciones | Todas las interacciones vía HTTPS/TLS. |
-| 📌 Gestión de tareas en Kanban | Uso de GitHub Projects o Jira para mejor trazabilidad. |
+| 📄 Maintain clear documentation | Well-structured repository with README, requirements.txt, and descriptive commits. |
+| 🤝 Structured weekly meetings | Continue answering: *what I did, what I will do, what obstacles I have*. |
+| 🛠️ Use of collaborative tools | GitHub for version control and Lucidchart for diagrams/mockups. |
+| 🔒 Security in communications | All interactions via HTTPS/TLS. |
+| 📌 Task management in Kanban | Use GitHub Projects or Jira for better traceability. |
 
 ---
 
 ## 🚀 What should we start doing (Process improvements)?
-| 🚀 Mejora de Proceso | 💡 Detalle |
+| 🚀 Process Improvement | 💡 Detail |
 |----------------------|------------|
-| ✅ Pruebas automatizadas | Unitarias e integración para asegurar calidad antes de desplegar. |
-| ⚙️ Pipeline CI/CD | Automatizar despliegue y revisión de calidad. |
-| 🧪 Ambiente de pruebas | Separar entorno de test del desarrollo para validar cambios. |
-| 📝 Lecciones aprendidas | Documentar insights al cierre de cada sprint. |
+| ✅ Automated testing | Unit and integration tests to ensure quality before deploying. |
+| ⚙️ CI/CD Pipeline | Automate deployment and quality review. |
+| 🧪 Testing environment | Separate test environment from development to validate changes. |
+| 📝 Lessons learned | Document insights at the end of each sprint. |
 
 ---
 
 ## 🛑 What should we stop doing (Process problems and bottlenecks)?
-| 🛑 Problema | 💡 Acción Correctiva |
+| 🛑 Problem | 💡 Corrective Action |
 |-------------|----------------------|
-| 👤 Trabajo aislado sin integración | Fomentar commits frecuentes y revisión colaborativa. |
-| ⚖️ Dependencia en un solo miembro | Distribuir decisiones técnicas para evitar cuellos de botella. |
-| ⏳ Falta de priorización | Ordenar tareas críticas primero para cumplir con plazos. |
-
----
+| 👤 Isolated work without integration | Encourage frequent commits and collaborative review. |
+| ⚖️ Dependence on a single member | Distribute technical decisions to avoid bottlenecks. |
+| ⏳ Lack of prioritization | Order critical tasks first to meet deadlines. |
