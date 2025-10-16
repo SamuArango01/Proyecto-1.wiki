@@ -49,6 +49,9 @@
 <img width="781" height="881" alt="Captura de pantalla 2025-09-04 105941" src="https://github.com/user-attachments/assets/e0fae82b-f054-4842-b49d-ac037e2170d3" />
 <img width="1034" height="937" alt="Captura de pantalla 2025-09-04 110034" src="https://github.com/user-attachments/assets/ff875ab2-df18-452d-8918-7d03ba6280a7" />
 <img width="845" height="861" alt="Captura de pantalla 2025-09-04 105907" src="https://github.com/user-attachments/assets/8bca141b-f85a-462d-9be2-3113bd16bb1e" />
+<img width="1737" height="620" alt="image" src="https://github.com/user-attachments/assets/07c5aebb-ec3a-47ae-a7d0-396806d6df68" />
+<img width="1714" height="615" alt="image" src="https://github.com/user-attachments/assets/0fc15578-bed7-4b5f-bed0-2a5f9966d427" />
+
 
 ---
 
