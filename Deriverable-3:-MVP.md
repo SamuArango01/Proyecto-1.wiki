@@ -29,6 +29,16 @@
 
 <img width="1024" height="1024" alt="Logo car2data moderno" src="https://github.com/user-attachments/assets/62e42ad4-81a2-49b1-b7b9-fd6e705a9a7b" />
 > - **Screenshots** of main interfaces showing that the brand identity is already integrated.
+#Landing page
+<img width="1804" height="958" alt="image" src="https://github.com/user-attachments/assets/335edd8b-f83c-4ace-b08e-fc7bd1b2e715" />
+<img width="1788" height="977" alt="image" src="https://github.com/user-attachments/assets/9984a201-c045-4011-a93f-412c64124ed2" />
+<img width="1684" height="769" alt="image" src="https://github.com/user-attachments/assets/b4644e6d-d938-497a-98a3-4c33ce4191b2" />
+<img width="1788" height="879" alt="image" src="https://github.com/user-attachments/assets/44cb99ea-884b-4829-8f59-d993d17ada45" />
+<img width="1820" height="971" alt="image" src="https://github.com/user-attachments/assets/baecfc5b-3ba8-4416-9543-b8819b143a93" />
+# Login page
+<img width="1764" height="975" alt="image" src="https://github.com/user-attachments/assets/c35e384a-c201-4ef7-88bb-4af0a4b2bd3d" />
+<img width="1653" height="954" alt="image" src="https://github.com/user-attachments/assets/3c03c121-d3c3-4e26-8428-91236079cded" />
+
 <img width="1756" height="977" alt="Captura de pantalla 2025-09-04 105155" src="https://github.com/user-attachments/assets/0c476097-2a63-40f8-ba38-fc9a091b05b3" />
 <img width="1776" height="977" alt="Captura de pantalla 2025-09-04 105229" src="https://github.com/user-attachments/assets/5a926f03-f87b-401a-a329
 <img width="927" height="647" alt="Captura de pantalla 2025-09-04 105652" src="https://github.com/user-attachments/assets/735d5b59-85f1-4883-93e2-d93329bdc267" />
