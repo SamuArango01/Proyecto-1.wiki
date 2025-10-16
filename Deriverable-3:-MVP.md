@@ -86,7 +86,7 @@ Link Video: https://youtu.be/mH0yhR8Fb9Y
 ## 5. Project Management
 
 ### 5.1. Backlog
-> List the project requirements in the requested structure with **acceptance criteria**, **status**, **tasks**, and **responsible individuals** (updated).
+<img width="669" height="939" alt="image" src="https://github.com/user-attachments/assets/d61a378e-f29b-45b4-85b2-7790cf42f85e" />
 
 ---
 
