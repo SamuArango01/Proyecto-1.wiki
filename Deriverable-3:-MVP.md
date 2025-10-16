@@ -29,6 +29,16 @@
 
 <img width="1024" height="1024" alt="Logo car2data moderno" src="https://github.com/user-attachments/assets/62e42ad4-81a2-49b1-b7b9-fd6e705a9a7b" />
 > - **Screenshots** of main interfaces showing that the brand identity is already integrated.
+<img width="1756" height="977" alt="Captura de pantalla 2025-09-04 105155" src="https://github.com/user-attachments/assets/0c476097-2a63-40f8-ba38-fc9a091b05b3" />
+<img width="1776" height="977" alt="Captura de pantalla 2025-09-04 105229" src="https://github.com/user-attachments/assets/5a926f03-f87b-401a-a329
+<img width="927" height="647" alt="Captura de pantalla 2025-09-04 105652" src="https://github.com/user-attachments/assets/735d5b59-85f1-4883-93e2-d93329bdc267" />
+<img width="757" height="976" alt="Captura de pantalla 2025-09-04 105816" src="https://github.com/user-attachments/assets/0400a4d1-c353-4586-9d3c-b48dbf458d2a" />
+<img width="1055" height="1079" alt="Captura de pantalla 2025-09-04 105609" src="https://github.com/user-attachments/assets/141b2f8d-3639-4917-aa58-5d56b0328c51" />
+-63b2a609f1fd" />
+<img width="1858" height="971" alt="Captura de pantalla 2025-09-04 105014" src="https://github.com/user-attachments/assets/84729e09-fd88-4e45-967f-0472b4468999" />
+<img width="781" height="881" alt="Captura de pantalla 2025-09-04 105941" src="https://github.com/user-attachments/assets/e0fae82b-f054-4842-b49d-ac037e2170d3" />
+<img width="1034" height="937" alt="Captura de pantalla 2025-09-04 110034" src="https://github.com/user-attachments/assets/ff875ab2-df18-452d-8918-7d03ba6280a7" />
+<img width="845" height="861" alt="Captura de pantalla 2025-09-04 105907" src="https://github.com/user-attachments/assets/8bca141b-f85a-462d-9be2-3113bd16bb1e" />
 
 ---
 
@@ -37,6 +47,7 @@
 Link Video: https://youtu.be/mH0yhR8Fb9Y
 
 **Requirements:**
+
 - All team members must appear in the video.
 - Duration: **4 to 5 minutes**
 
