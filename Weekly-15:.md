@@ -10,18 +10,16 @@ Role: Scrum Master
 
 ✅ Achievements
 
-* \[Brief description of achievement 1]
-* \[Brief description of achievement 2]
+* Improvement in the form generation functionality
+* Improvement in authentication with Google
 
 🔍 Blockers / Challenges
 
-* \[Brief description of blocker 1]
-* \[Brief description of blocker 2]
+* Finding a way to add a new data point that was not taken into account in the program's data flow
 
 📅 Priorities for next week
 
-* Priority 1
-* Priority 2
+* Continue with the implementation of the suggestions given by the product owner
 
 ---
 
