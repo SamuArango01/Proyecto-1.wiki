@@ -10,18 +10,15 @@ Role: Scrum Master
 
 ✅ Achievements
 
-* \[Brief description of achievement 1]
-* \[Brief description of achievement 2]
+* Meeting with the product owner to evaluate what we have implemented to date.
 
 🔍 Blockers / Challenges
 
-* \[Brief description of blocker 1]
-* \[Brief description of blocker 2]
+* None
 
 📅 Priorities for next week
 
-* Priority 1
-* Priority 2
+* Develop each of the suggestions made by the product owner to deliver an excellent final product.
 
 ---
 
