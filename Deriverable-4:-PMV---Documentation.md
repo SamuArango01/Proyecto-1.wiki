@@ -54,35 +54,22 @@
 ### 🗄️ 2.3 Data Model
 <img width="658" height="650" alt="image" src="https://github.com/user-attachments/assets/814ca475-2877-46e8-ad20-003fab3b010d" />
 
-
 ---
 
-<html>
-<body>
-<!--StartFragment--><h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5">👥 3. Usability Analysis</h2>
-<h3 class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Improvements Based on User Feedback</h3>
-<pre class="font-ui border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]">
-# | Observation | Suggested Improvement | Priority | Implemented | Sprint | Impact
--- | -- | -- | -- | -- | -- | --
-1 | The Auction Data field appears unnecessarily in the extraction form | Remove that field and exclude it from AI extraction process | High | ✅ Yes | 3 | Reduced user confusion and simplified data entry
-2 | Manual buyer info lacks validation, allowing incomplete or incorrect data | Add mandatory field validation with proper format checks (email, phone, ID) | High | ✅ Yes | 3 | Improved data quality and reduced errors
-3 | Serial number not transferred to form automatically | Ensure data consistency across all generated forms and templates | Medium | ✅ Yes | 3 | Enhanced user experience and data integrity
-4 | Cannot edit generated documents after creation | Add "Edit" button linking back to data editor/generator | High | ✅ Yes | 4 | Increased flexibility and reduced document regeneration
-5 | City/series errors in sales contract generation | Fix template data mapping and field binding | High | ✅ Yes | 3 | Ensured document accuracy and compliance
-6 | Landing page lacks user trust and professional appearance | Redesign with clearer value proposition, friendlier layout, and trust indicators | Medium | ✅ Yes | 2 | Improved first impression and user confidence
-7 | Upload field label unclear showing generic "name" placeholder | Change label to "License Plate Number" for better clarity | Low | ✅ Yes | 2 | Enhanced usability and reduced user errors
+## 👥 3. Usability Analysis
 
-</pre>
-<h3 class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Usability Testing Metrics</h3>
-<h4 class="text-base font-bold text-text-100 mt-1">Test Participants</h4>
-<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-2.5 pl-7">
-<li class="whitespace-normal break-words"><strong>Total Participants:</strong> 12</li>
-<li class="whitespace-normal break-words"><strong>Citizens:</strong> 8</li>
-<li class="whitespace-normal break-words"><strong>Administrative Processors:</strong> 4</li>
-<li class="whitespace-normal break-words"><strong>Age Range:</strong> 25-55 years</li>
-<li class="whitespace-normal break-words"><strong>Technical Proficiency:</strong> Mixed (beginner to advanced)</li></ul><!--EndFragment-->
-</body>
-</html>
+### Improvements Based on User Feedback
+
+| Observation | Suggested Improvement | Implemented |
+|---|---|---|
+| The Auction Data field when you are viewing the information that was extracted on the ownership card. It doesn't really exist on a property card  | Remove that field and exclude it from extraction. | ✅ Yes |
+| When the buyer's data is being filled in manually, it must be validated that all the fields are filled in | Add mandatory field validation. | ✅ Yes |
+| The serial number that was previously extracted is not being carried. At the time of filling out the form  | Ensure data consistency across forms. | ✅ Yes |
+| Cannot edit generated documents. | Add Edit button linking back to generator. | ✅ Yes |
+| City/series errors in sales contract. | Fix template data mapping. | ✅ Yes |
+| Landing page lacks user trust. | Redesign with clearer and friendlier layout. | ✅ Yes |
+| There is a field on the page where the document is uploaded that is called name, the idea is that it stops being called that and tells the user that there they must put the license plate number of the vehicle for which they are generating the documents  | Update the name of that field and Change to "License Plate Number." | ✅ Yes |
+
 
 ### Summary
 - **Total Issues Identified:** 7
@@ -94,7 +81,7 @@
 
 **Platform:** GitHub
 
-**Repository URL:** *[Add repository link]*
+**Repository URL:**https://github.com/SamuArango01/Proyecto-1**
 
 ---
 
