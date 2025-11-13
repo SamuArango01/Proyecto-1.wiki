@@ -46,10 +46,11 @@
 ## 🏗️ 2. System Design
 
 ### ⚙️ 2.1 Deployment View
+<img width="1600" height="723" alt="image" src="https://github.com/user-attachments/assets/7d9642c0-f77e-4e46-87d0-1574d375f9fb" />
 
 
 ### 🧩 2.2 Implementation View
-
+<img width="884" height="507" alt="image" src="https://github.com/user-attachments/assets/a973d4f5-6248-4a7d-9124-77e3b8253989" />
 
 ### 🗄️ 2.3 Data Model
 <img width="658" height="650" alt="image" src="https://github.com/user-attachments/assets/814ca475-2877-46e8-ad20-003fab3b010d" />
@@ -82,6 +83,11 @@
 **Platform:** GitHub
 
 **Repository URL:**https://github.com/SamuArango01/Proyecto-1**
+
+**Deployment:** AWS
+<img width="1918" height="1033" alt="image" src="https://github.com/user-attachments/assets/d5e65c02-16a4-4a77-8683-af39e5da0c73" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/a3f868f2-e323-4cc2-8f89-c2828522147a" />
+
 
 ---
 
